@@ -1,0 +1,11 @@
+# Linkers are set by ../build-native.sh (NDK clang for API 24, like cargo-ndk does).
+# 16 KiB-compatible segment alignment (works on 4 KiB devices too), classic hash tables for old loaders,
+# no packed/RELR relocations (not supported before API 28/30), and a proper DT_SONAME.
+[target.aarch64-linux-android]
+rustflags = ["-C","link-arg=-Wl,-z,max-page-size=16384","-C","link-arg=-Wl,--hash-style=both","-C","link-arg=-Wl,--pack-dyn-relocs=none","-C","link-arg=-Wl,-soname,libsadanevis_jni.so"]
+[target.armv7-linux-androideabi]
+rustflags = ["-C","target-feature=+neon","-C","link-arg=-Wl,-z,max-page-size=16384","-C","link-arg=-Wl,--hash-style=both","-C","link-arg=-Wl,--pack-dyn-relocs=none","-C","link-arg=-Wl,-soname,libsadanevis_jni.so"]
+[target.x86_64-linux-android]
+rustflags = ["-C","link-arg=-Wl,-z,max-page-size=16384","-C","link-arg=-Wl,--hash-style=both","-C","link-arg=-Wl,--pack-dyn-relocs=none","-C","link-arg=-Wl,-soname,libsadanevis_jni.so"]
+[target.i686-linux-android]
+rustflags = ["-C","link-arg=-Wl,-z,max-page-size=16384","-C","link-arg=-Wl,--hash-style=both","-C","link-arg=-Wl,--pack-dyn-relocs=none","-C","link-arg=-Wl,-soname,libsadanevis_jni.so"]

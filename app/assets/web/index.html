@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>صدانویس</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></div>
+    <div class="brand"><h1 id="topTitle">صدانویس</h1><p id="topSub">تبدیل صدا به متن، بدون اینترنت</p></div>
+    <div class="spacer"></div>
+    <button class="iconbtn aibtn" id="aiBtn" aria-label="هوش مصنوعی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
+    <button class="iconbtn" id="themeBtn" aria-label="تغییر پوسته"></button>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="tab" id="tab-home">
+      <section class="card hero" id="pickCard">
+        <div class="wave" aria-hidden="true"></div>
+        <h2>صدا را به متن تبدیل کنید</h2>
+        <p>ویس تلگرام، فایل صوتی یا ویدیو، یا همین حالا کلاس و جلسه را ضبط کنید؛ همه‌چیز روی خود گوشی انجام می‌شود.</p>
+        <div class="herobtns">
+          <button class="big" id="pickBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>انتخاب فایل</button>
+          <button class="big alt" id="recBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>ضبط مستقیم</button>
+        </div>
+        <button class="langchip" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>زبان صدا:</span><b id="langCur">—</b><i>تغییر</i></button>
+        <div class="aiwarn hidden" id="langNone"></div>
+        <label class="dest"><span>ذخیره در</span><select id="destSel"></select></label>
+        <div class="chips"><span class="chip">OGG / Opus</span><span class="chip">MP3</span><span class="chip">M4A</span><span class="chip">WAV</span><span class="chip">MP4</span><span class="chip">AAC</span></div>
+        <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <div>در تلگرام روی ویس بزنید و نگه دارید، «اشتراک‌گذاری» یا «باز کردن با» را انتخاب کنید و <b>صدانویس</b> را بزنید.</div></div>
+      </section>
+
+      <!-- recording -->
+      <section class="card rec hidden" id="recCard">
+        <div class="rec-head"><span class="rec-dot" id="recDot"></span><b id="recState">در حال ضبط</b></div>
+        <div class="rec-time" id="recTime">۰۰:۰۰</div>
+        <div class="meter" id="meter"></div>
+        <div class="rec-btns">
+          <button class="round ghostc" id="recCancel" aria-label="لغو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <button class="round main" id="recStop" aria-label="پایان و تبدیل"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg></button>
+          <button class="round ghostc" id="recPause" aria-label="توقف موقت"></button>
+        </div>
+        <div class="rec-labels"><span>لغو</span><span>پایان و تبدیل</span><span id="recPauseLbl">توقف موقت</span></div>
+        <p class="rec-note">با خاموش شدن صفحه هم ضبط ادامه پیدا می‌کند. از اعلان هم می‌توانید ضبط را متوقف کنید.</p>
+      </section>
+
+      <!-- working -->
+      <section class="card working hidden" id="workCard">
+        <div class="row">
+          <div class="fileic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+          <div class="minw"><div class="fname" id="wName">—</div><div class="meta" id="wMeta">در حال آماده‌سازی…</div></div>
+        </div>
+        <div class="wave" style="height:48px;margin-top:14px" aria-hidden="true"></div>
+        <div class="bar"><div id="wBar"></div></div>
+        <div class="pct"><span id="wStage">آماده‌سازی</span><b id="wPct">۰٪</b></div>
+        <div class="live" id="wLive" dir="auto"></div>
+        <div style="text-align:center;margin-top:14px"><button class="ghost" id="cancelBtn">لغو</button></div>
+      </section>
+
+      <div class="sec-title"><h3>آخرین‌ها</h3><button class="link" data-go="archive">همه در آرشیو</button></div>
+      <div class="list" id="recentList"></div>
+    </section>
+
+    <!-- ============ ARCHIVE ============ -->
+    <section class="tab hidden" id="tab-archive">
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="arQ" type="search" placeholder="جستجو در همهٔ متن‌ها…" autocomplete="off"><button class="clear hidden" id="arClear" aria-label="پاک کردن">×</button></div>
+      <div class="filters">
+        <div class="seg small" id="arSort"><button data-v="new" class="on">جدیدترین</button><button data-v="old">قدیمی‌ترین</button><button data-v="name">نام</button></div>
+        <select id="arFolder" class="pill"></select>
+      </div>
+      <div class="count" id="arCount"></div>
+      <div class="list" id="arList"></div>
+    </section>
+
+    <!-- ============ CHAT ============ -->
+    <section class="tab hidden" id="tab-chat">
+      <div class="aiwarn hidden" id="chatNoModel"></div>
+      <button class="act wide" id="newChatBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>گفتگوی جدید</button>
+      <div class="list" id="chatList"></div>
+    </section>
+
+    <!-- ============ FOLDERS ============ -->
+    <section class="tab hidden" id="tab-folders">
+      <div class="duo">
+        <button class="act wide" id="newFolderBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg>پوشهٔ جدید</button>
+        <button class="act wide" id="newNoteBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>یادداشت جدید</button>
+      </div>
+      <div class="grid" id="folderGrid"></div>
+    </section>
+
+    <!-- ============ TRASH ============ -->
+    <section class="tab hidden" id="tab-trash">
+      <div class="tip trashtip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div>موارد حذف‌شده ۳۰ روز اینجا می‌مانند و بعد خودکار و برای همیشه پاک می‌شوند (همراه با فایل صوتی‌شان).</div></div>
+      <div class="sec-title"><h3 id="trashCount">سطل زباله</h3><button class="link danger" id="emptyTrash">خالی کردن سطل</button></div>
+      <div class="list" id="trashList"></div>
+    </section>
+
+    <footer>کاملاً آفلاین · موتور <b>TinyASR</b> تلگرام · <a href="#" id="aboutBtn">درباره و مجوزها</a></footer>
+  </main>
+
+  <nav class="bottom" id="nav">
+    <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg><span>خانه</span></button>
+    <button data-tab="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg><span>آرشیو</span></button>
+    <button data-tab="folders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>پوشه‌ها</span></button>
+    <button data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>گفتگو</span></button>
+    <button data-tab="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>سطل زباله</span><i class="badge-n hidden" id="trashBadge"></i></button>
+  </nav>
+</div>
+
+<!-- ============ FOLDER SCREEN ============ -->
+<div class="screen hidden" id="folderScreen">
+  <div class="shead">
+    <button class="iconbtn" data-back aria-label="بازگشت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="femoji" id="fsEmoji"></div>
+    <div class="minw"><div class="stitle" id="fsName"></div><div class="meta" id="fsMeta"></div></div>
+    <button class="iconbtn" id="fsMenu" aria-label="گزینه‌ها"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+  </div>
+  <div class="sbody">
+    <button class="act wide" id="fsNewNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>یادداشت جدید در این پوشه</button>
+    <div class="list" id="fsList"></div>
+  </div>
+</div>
+
+<!-- ============ ITEM DETAIL ============ -->
+<div class="screen hidden" id="detail">
+  <div class="shead">
+    <button class="iconbtn" data-back aria-label="بازگشت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="minw" id="dTitleWrap"><div class="stitle" id="dTitle"></div><div class="meta" id="dMeta"></div></div>
+    <button class="iconbtn accent" id="dExport" aria-label="خروجی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+    <button class="iconbtn" id="dMenu" aria-label="گزینه‌ها"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+  </div>
+  <div class="seg dseg" id="dSeg">
+    <button data-v="text" class="on">متن</button><button data-v="sum">چکیده</button><button data-v="map">نمودار</button><button data-v="ask">سوال</button>
+  </div>
+  <div class="sbody" id="dBody">
+    <!-- text -->
+    <div class="pane" id="p-text">
+      <div class="toolbar">
+        <button class="tbtn" id="edToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>ویرایش</span></button>
+        <div class="edtools hidden" id="edTools">
+          <button class="tbtn icon" id="edUndo" aria-label="واگرد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13"/></svg></button>
+          <button class="tbtn icon" id="edRedo" aria-label="ازنو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button>
+          <button class="tbtn" id="edRestore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>متن اصلی</span></button>
+        </div>
+        <button class="tbtn aitb" id="aiTextBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>هوش مصنوعی</span></button>
+        <span class="spacer"></span><span class="saved" id="edStatus"></span>
+      </div>
+      <div class="titlesugg hidden" id="titleSugg"></div>
+      <div class="edited-note hidden" id="editedNote">این متن ویرایش شده است.</div>
+      <div class="result-text" id="dText" dir="auto"></div>
+      <textarea class="editor hidden" id="dEditor" spellcheck="false" dir="auto"></textarea>
+      <div class="actions">
+        <button class="act" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>کپی</button>
+        <button class="act" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>اشتراک</button>
+        <button class="act" id="saveBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>ذخیره .txt</button>
+      </div>
+    </div>
+    <!-- summary -->
+    <div class="pane hidden" id="p-sum">
+      <div class="engseg" id="sumEng"><button data-v="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>هوش مصنوعی</button><button data-v="ext">بدون هوش مصنوعی</button></div>
+      <div id="sumAI" class="hidden">
+        <div class="seg small" id="aiSumStyle"><button data-v="short">کوتاه</button><button data-v="medium" class="on">متوسط</button><button data-v="bullets">نکته‌وار</button><button data-v="notes">جزوه</button></div>
+        <div class="aibox" id="aiSumBox"></div>
+      </div>
+      <div id="sumExt">
+      <div class="seg small" id="sumMode"><button data-v="short">کوتاه</button><button data-v="medium" class="on">متوسط</button><button data-v="bullets">نکته‌وار</button></div>
+      <div class="kw" id="kwChips"></div>
+      <div class="honest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>چکیده فقط از جمله‌های خود متن، به همان ترتیب، ساخته می‌شود؛ هیچ جمله‌ای ساخته یا تغییر داده نمی‌شود.</span></div>
+      <div id="sumList"></div>
+      <button class="ghost full" id="sumCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>کپی چکیده</button>
+      </div>
+    </div>
+    <!-- mind map -->
+    <div class="pane hidden" id="p-map">
+      <div class="engseg" id="mapEng"><button data-v="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>هوش مصنوعی</button><button data-v="ext">بدون هوش مصنوعی</button></div>
+      <div id="mapAI" class="hidden">
+        <div class="seg small" id="aiMapSrc"><button data-v="text" class="on">از کل متن</button><button data-v="summary">از چکیده</button></div>
+        <div class="aibox slim" id="aiMapBox"></div>
+      </div>
+      <div class="maplabel" id="mapLabel"></div>
+      <div class="mapbox" id="mapBox">
+        <div class="mapsvg" id="mapSvg"></div>
+        <div class="maptools">
+          <button id="mZoomIn" aria-label="بزرگ‌نمایی">+</button><button id="mZoomOut" aria-label="کوچک‌نمایی">−</button>
+          <button id="mFit" aria-label="جا دادن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button id="mToggle" aria-label="باز و بسته کردن همه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></button>
+        </div>
+      </div>
+      <p class="hint">روی هر شاخه بزنید تا به همان جای متن بروید؛ دایرهٔ کوچک کنار شاخه آن را باز و بسته می‌کند. با دو انگشت بزرگ‌نمایی کنید.</p>
+      <button class="ghost full" id="mPng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>ذخیرهٔ نمودار به‌صورت تصویر (PNG)</button>
+    </div>
+    <!-- ask -->
+    <div class="pane hidden" id="p-ask">
+      <div class="engseg" id="askEng"><button data-v="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>پاسخ هوش مصنوعی</button><button data-v="ext">فقط جستجو در متن</button></div>
+      <form class="askbox" id="askForm"><input id="askQ" placeholder="سوالتان را دربارهٔ این متن بنویسید…" autocomplete="off" enterkeyhint="search">
+        <button type="submit" aria-label="جستجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+      <div class="honest" id="askHonest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+        <span>این‌ها پاسخ ساخته‌شده نیستند؛ مرتبط‌ترین بخش‌های <b>خود متن</b> با سوال شما هستند.</span></div>
+      <div class="kw" id="askSugg"></div>
+      <div id="askAI" class="hidden"></div>
+      <div id="askRes"></div>
+    </div>
+  </div>
+  <!-- audio player -->
+  <div class="player hidden" id="player">
+    <button class="pbtn" id="pPlay" aria-label="پخش"></button>
+    <div class="pmid" dir="ltr"><span id="pCur">0:00</span><input type="range" id="pSeek" min="0" max="1000" value="0"><span id="pDur">0:00</span></div>
+    <button class="spd" id="pSpeed">۱×</button>
+  </div>
+</div>
+
+<!-- ============ AI SETTINGS ============ -->
+<div class="screen hidden" id="aiScreen">
+  <div class="shead">
+    <button class="iconbtn" data-back aria-label="بازگشت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="minw"><div class="stitle">هوش مصنوعی</div><div class="meta">مدل زبانی روی خود گوشی، بدون اینترنت</div></div>
+  </div>
+  <div class="sbody" id="aiBody"></div>
+</div>
+
+<!-- ============ SPEECH LANGUAGES ============ -->
+<div class="screen hidden" id="langScreen">
+  <div class="shead">
+    <button class="iconbtn" data-back aria-label="بازگشت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="minw"><div class="stitle">زبان‌های تبدیل صدا</div><div class="meta">هر زبان یک بار دانلود می‌شود، بعد آفلاین</div></div>
+  </div>
+  <div class="sbody" id="langBody"></div>
+</div>
+
+<!-- ============ CHAT ============ -->
+<div class="screen hidden" id="chatScreen">
+  <div class="shead">
+    <button class="iconbtn" data-back aria-label="بازگشت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="minw" id="chTitleWrap"><div class="stitle" id="chTitle">گفتگو</div><div class="meta" id="chMeta"></div></div>
+    <button class="iconbtn" id="chMenu" aria-label="گزینه‌ها"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+  </div>
+  <div class="sbody chatbody" id="chBody"><div id="chMsgs"></div></div>
+  <div class="composer">
+    <div class="attachrow hidden" id="chAttach"></div>
+    <div class="crow">
+      <button class="cbtn" id="chAttachBtn" aria-label="پیوست از آرشیو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></button>
+      <textarea id="chInput" rows="1" placeholder="پیام خود را بنویسید…" dir="auto"></textarea>
+      <button class="cbtn send" id="chSend" aria-label="ارسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12L4 4l3 8-3 8z"/><path d="M7 12h6"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHEETS ============ -->
+<div class="sheet-bg hidden" id="sheet"><div class="sheet" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="nlp.js"></script>
+<script src="mindmap.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+<script src="aiui.js"></script>
+<script src="langui.js"></script>
+</body>
+</html>

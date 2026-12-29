@@ -1,0 +1,75 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release keystore: ../sadanevis.jks next to this source tree by default (override with -Psadanevis.keystore=...).
+def ksFile = file(project.findProperty('sadanevis.keystore') ?: "${rootDir}/../sadanevis.jks")
+def ksPass = project.findProperty('sadanevis.storePassword') ?: 'sadanevis'
+
+android {
+    namespace 'ir.sadanevis.app'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'ir.sadanevis.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 6
+        versionName '3.1'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86' }
+    }
+
+    // Keep the existing non-Gradle layout.
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['java']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+            jniLibs.srcDirs = ['jniLibs']   // filled by ../build-native.sh
+        }
+    }
+
+    signingConfigs {
+        release {
+            storeFile ksFile
+            storePassword ksPass
+            keyAlias project.findProperty('sadanevis.keyAlias') ?: 'sadanevis'
+            keyPassword project.findProperty('sadanevis.keyPassword') ?: ksPass
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    androidResources {
+        // Note: AGP un-gzips assets/models/*.gz at merge time and stores them deflated as assets/models/<name>;
+        // MainActivity.openModelAsset() reads either form.
+        noCompress += ['woff2', 'ttf']
+    }
+
+    packaging {
+        jniLibs {
+            // Compressed libs, extracted to the app's lib dir at install time (extractNativeLibs=true):
+            // the most conservative/compatible native-lib packaging.
+            useLegacyPackaging true
+            // Libs are already stripped by cargo (strip = true); skip AGP's NDK strip step.
+            keepDebugSymbols += ['**/*.so']
+        }
+    }
+
+    lint { checkReleaseBuilds false }
+}
